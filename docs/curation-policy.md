@@ -68,8 +68,8 @@ decision failures open a circuit for the remainder of the publication run.
   relevance entirely.
 
 Do not use email opens, ignored stories, or delivery events as negative
-preference signals. Miniflux’s selected feeds are the current explicit
-preference model.
+preference signals. The feeds configured in `feeds.json` (and the fan-out
+settings) are the current explicit preference model.
 
 Any ranking change should include a deterministic unit test and a dry-run
 against representative summaries. Do not send an email merely to test ranking.

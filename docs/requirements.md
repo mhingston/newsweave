@@ -1,23 +1,23 @@
 # Newsweave — RSS Curation and Digest System
 
-Status: requirements captured; implementation in progress
+Status: implemented; the original requirements are retained below for reference. Where they conflict with the current design, the README and `docs/architecture.md` are authoritative.
 
 Project conventions:
 
 - Project directory: `/opt/newsweave`
-- PostgreSQL database: `newsweave`
+- SQLite database: `./data/newsweave.db` (`DATABASE_PATH`)
 - Main command: `newsweave`
 - Daily email name: `Newsweave Daily`
 
 ## Purpose
 
-Create a small, reliable system that reads all Miniflux feeds, expands digest-style feed entries into child links, summarises eligible items, curates related coverage, and sends one daily email digest.
+Create a small, reliable system that reads the configured RSS/Atom feeds, expands digest-style feed entries into child links, summarises eligible items, curates related coverage, and sends one daily email digest.
 
 ## Agreed requirements
 
-- Miniflux remains the RSS aggregator and reading application.
-- The new system ingests all Miniflux feeds; categories are retained as metadata, not used as an ingestion allow-list.
-- The system checks Miniflux hourly for new entries.
+- Newsweave fetches RSS/Atom feeds directly (no external aggregator). Miniflux was the original aggregator and has been removed.
+- The system ingests all configured feeds; categories are retained as metadata, not used as an ingestion allow-list.
+- The system checks feeds hourly for new entries.
 - A daily digest is generated at a fixed local time, defaulting to 06:00.
 - Entries received after publication are included in the next day's digest.
 - Ordinary RSS entries are first-class summarisation items.
@@ -34,9 +34,9 @@ Create a small, reliable system that reads all Miniflux feeds, expands digest-st
 - Curation considers relevance, source quality, novelty, and reader interest, not recency alone.
 - Deterministic URL/source deduplication happens before AI grouping of genuinely related stories.
 - The first release sends email only.
-- PostgreSQL is used for persistence and simple full-text search.
+- SQLite (`node:sqlite`) is used for persistence. Full-text search is not implemented.
 - Fetched content, summaries, source metadata, and parent/child provenance are retained for auditability.
-- Entire items are deleted after 7 days; retention cleanup is mandatory and scheduled.
+- Entire items, source entries, and digests are deleted after 7 days; retention cleanup is mandatory and scheduled.
 - The generative AI integration remains deliberately simple: one configured text provider/model, one summarisation request per item, structured output, bounded retries, and an explicit failed state.
 - An optional publication-time decision layer may be enabled independently. It uses `@mhingston5/jev-cli` so ranking and same-event judgments can run against any supported or System One-compatible provider without coupling Newsweave to a specific decision model.
 - Decision-model failures are fail-open: existing text-model scores remain usable and failed duplicate checks keep stories separate rather than suppressing them.
@@ -59,9 +59,7 @@ Create a small, reliable system that reads all Miniflux feeds, expands digest-st
 - Engagement polling is supported without webhooks. Resend email IDs and digest-level opens/clicks are stored for observation; transactional-email metrics do not provide per-story link breakdowns, and these signals do not automatically change ranking yet.
 - Explicit item downvotes are supported locally via the `downvote` command and exclude the item from future editions without rewriting sent digests.
 - Operations provide a daily run summary and failure counts.
-- Fabric CLI is maintained through the official installer; it is now v1.4.467 (released 2026-07-31).
-- Build the replacement as a clean implementation in a new directory; leave PNIP intact during development and evaluation.
-- Use a separate PostgreSQL database so the replacement cannot affect PNIP data.
+- Fabric CLI is maintained through the official installer; the verified host version is v1.4.467 (released 2026-07-31).
 - If no successful items are available, do not send an empty email; record a no-digest run instead.
 - Implement in TypeScript/Node.js.
 - Use scheduled commands rather than a continuously running service: hourly ingestion, daily publication at 06:00 Europe/London, and scheduled retention cleanup.

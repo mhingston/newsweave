@@ -7,8 +7,8 @@ model request, groups related coverage, selects at most 50 stories with no more
 than 5 stories from one feed, and sends the result through Resend.
 
 State lives in a local SQLite database (`DATABASE_PATH`, default
-`./data/newsweave.db`). There are no external RSS, Miniflux, or PostgreSQL
-services to run.
+`./data/newsweave.db`). Feeds are fetched directly over HTTP; there are no
+external services to run.
 
 Fabric is installed separately and should be kept current with the official
 installer. The verified host version is currently `1.4.467`.
@@ -60,9 +60,8 @@ FABRIC_BIN=fabric
 FANOUT_FEED_IDS=1,230,228,179
 ```
 
-`feeds.json` is the feed list, exported from the former Miniflux setup (106
-feeds, excluding the Raindrop bridge). Feed IDs are kept from Miniflux so the
-`FANOUT_*` settings still apply. The Resend newsletter feed (ID 9001) is added
+`feeds.json` is the feed list (106 feeds). Feed IDs come from the original
+Miniflux export so the `FANOUT_*` settings still apply. The Resend newsletter feed (ID 9001) is added
 separately with `feeds add-local-rss`. ACM Queue (251) is disabled because its
 URL returns HTTP 404; re-running `feeds import` does not change that flag.
 
