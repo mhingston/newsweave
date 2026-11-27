@@ -23,7 +23,7 @@ newsweave ingest [--feed-limit N]  Fetch enabled feeds and queue new items
 newsweave process      Fetch and summarise pending items
 newsweave publish      Curate and send the daily email
 newsweave engagement   Poll Resend for digest-level opens and clicks
-newsweave retention    Delete items older than the retention window
+newsweave retention    Delete items, entries and digests older than the retention window, then VACUUM
 newsweave doctor       Check configuration and integrations
 newsweave candidates   Report likely digest/fan-out feeds for review
 newsweave metrics      Show item and latest-digest counts
@@ -144,6 +144,9 @@ hour), so missed or overlapping invocations are safe to retry.
 
 `ingest` sends conditional requests (ETag / Last-Modified); unchanged feeds return
 304. Per-feed failures are recorded in `feeds.last_error` and do not stop the run.
+Entries published before the `RETENTION_DAYS` cutoff are skipped (counted as `stale`),
+so retention does not re-import what it just deleted. Entries without a publish date
+are kept.
 Local files (absolute paths or `file://` URLs) are read from disk.
 
 For a dry run of `publish`, set `NEWSWEAVE_DRY_RUN=/path/to/out.html`: the digest

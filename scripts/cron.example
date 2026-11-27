@@ -9,5 +9,5 @@
 # Publish the local Europe/London digest at 06:00.
 0 6 * * * cd /opt/newsweave && mkdir -p logs && /usr/bin/node dist/cli.js publish >> logs/publish.log 2>&1
 
-# Remove all items and provenance older than the configured retention window.
+# Remove items, provenance and digests older than the configured retention window, then VACUUM.
 30 6 * * * cd /opt/newsweave && mkdir -p logs && /usr/bin/node dist/cli.js retention >> logs/retention.log 2>&1

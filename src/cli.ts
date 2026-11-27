@@ -56,7 +56,7 @@ try {
       const errors: Array<{ feedId: number; feedTitle: string; error: string }> = [];
       let fetched = 0;
       let notModified = 0;
-      const total = { entries: 0, newEntries: 0, items: 0, childLinks: 0, duplicates: 0 };
+      const total = { entries: 0, newEntries: 0, items: 0, childLinks: 0, duplicates: 0, stale: 0 };
       for (const feed of feeds) {
         try {
           const response = await fetchFeed(feed, config.FEED_FETCH_TIMEOUT_MS);
@@ -68,6 +68,7 @@ try {
           total.items += stats.items;
           total.childLinks += stats.childLinks;
           total.duplicates += stats.duplicates;
+          total.stale += stats.stale;
           recordFeedSuccess(db, feed.id, response.etag, response.lastModified);
         } catch (error) {
           const message = error instanceof Error ? error.message : String(error);
@@ -82,7 +83,11 @@ try {
     const result = await withLock(db, "newsweave:fanout", async () => activateFanout(db, config));
     console.log(JSON.stringify({ command, ...result }));
   } else if (command === "retention") {
-    const deleted = await withLock(db, "newsweave:retention", async () => deleteExpired(db, config.RETENTION_DAYS));
+    const deleted = await withLock(db, "newsweave:retention", async () => {
+      const count = deleteExpired(db, config.RETENTION_DAYS);
+      db.exec("VACUUM");
+      return count;
+    });
     console.log(JSON.stringify({ command, deleted, retentionDays: config.RETENTION_DAYS }));
   } else if (command === "process") {
     const requestedLimit = process.argv[3] ? Number(process.argv[3]) : Number.POSITIVE_INFINITY;

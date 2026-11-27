@@ -2,9 +2,10 @@ import { randomUUID } from "node:crypto";
 import { parseStringSet, type Config } from "./config.js";
 import type { Db } from "./db.js";
 import type { FetchedEntry } from "./feeds.js";
+import { retentionCutoff } from "./retention.js";
 import { extractLinks, isYouTubeShort, normalizeUrl } from "./links.js";
 
-export interface IngestStats { entries: number; newEntries: number; items: number; childLinks: number; duplicates: number; }
+export interface IngestStats { entries: number; newEntries: number; items: number; childLinks: number; duplicates: number; stale: number; }
 
 export interface FanoutSource { feedId: number | string; feedTitle: string; }
 
@@ -30,7 +31,8 @@ export function resolveFanout(source: FanoutSource, links: string[], config: Con
 }
 
 export function ingestEntries(db: Db, entries: FetchedEntry[], config: Config): IngestStats {
-  const stats: IngestStats = { entries: entries.length, newEntries: 0, items: 0, childLinks: 0, duplicates: 0 };
+  const stats: IngestStats = { entries: entries.length, newEntries: 0, items: 0, childLinks: 0, duplicates: 0, stale: 0 };
+  const cutoff = retentionCutoff(config.RETENTION_DAYS);
   const insertSource = db.prepare(
     `INSERT INTO source_entries (id, entry_key, feed_id, feed_title, category_title, title, url, content_html, published_at, is_fanout)
      VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT (entry_key) DO NOTHING`,
@@ -46,6 +48,10 @@ export function ingestEntries(db: Db, entries: FetchedEntry[], config: Config): 
      VALUES (?,?,?,?,?) ON CONFLICT DO NOTHING`,
   );
   for (const entry of entries) {
+    if (entry.publishedAt && entry.publishedAt < cutoff) {
+      stats.stale++;
+      continue;
+    }
     db.exec("BEGIN IMMEDIATE");
     try {
       const extracted = extractLinks(entry.contentHtml, entry.url);
