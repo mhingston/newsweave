@@ -1,4 +1,4 @@
-import type { Pool } from "pg";
+import type { Db } from "./db.js";
 import { extractLinks } from "./links.js";
 
 export interface FanoutCandidate {
@@ -11,13 +11,13 @@ export interface FanoutCandidate {
   reason: string[];
 }
 
-export async function findFanoutCandidates(pool: Pool): Promise<FanoutCandidate[]> {
-  const result = await pool.query<{ feed_id: string; feed_title: string; title: string; url: string; content_html: string }>(
-    "SELECT feed_id, feed_title, title, url, content_html FROM source_entries WHERE is_fanout=FALSE ORDER BY feed_id, created_at",
-  );
+export function findFanoutCandidates(db: Db): FanoutCandidate[] {
+  const rows = db.prepare(
+    "SELECT feed_id, feed_title, title, url, content_html FROM source_entries WHERE is_fanout=0 ORDER BY feed_id, created_at",
+  ).all() as unknown as Array<{ feed_id: number; feed_title: string; title: string; url: string; content_html: string | null }>;
   const grouped = new Map<string, { title: string; links: number[]; likely: number }>();
-  for (const entry of result.rows) {
-    const key = entry.feed_id;
+  for (const entry of rows) {
+    const key = String(entry.feed_id);
     const state = grouped.get(key) ?? { title: entry.feed_title, links: [], likely: 0 };
     const count = extractLinks(entry.content_html ?? "", entry.url).length;
     state.links.push(count);

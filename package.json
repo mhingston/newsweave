@@ -16,14 +16,13 @@
   "dependencies": {
     "@mhingston5/jev-cli": "^0.4.2",
     "dotenv": "^16.4.7",
-    "kysely": "^0.28.2",
-    "pg": "^8.16.3",
+    "fast-xml-parser": "^5.12.1",
+    "franc-min": "^6.2.0",
     "resend": "^6.0.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {
     "@types/node": "^22.15.21",
-    "@types/pg": "^8.15.4",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3",
     "vitest": "^3.1.3"

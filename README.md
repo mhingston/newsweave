@@ -1,13 +1,14 @@
 # Newsweave
 
-Newsweave turns a Miniflux collection into one curated daily email. It polls
-Miniflux hourly, expands configured digest feeds into child links, fetches
+Newsweave turns a list of RSS/Atom feeds into one curated daily email. It fetches
+the feeds itself hourly, expands configured digest feeds into child links, fetches
 content through Fabric-supported extractors, summarises items with one text
 model request, groups related coverage, selects at most 50 stories with no more
 than 5 stories from one feed, and sends the result through Resend.
 
-The project is intentionally separate from PNIP and uses its own PostgreSQL
-database (`newsweave`).
+State lives in a local SQLite database (`DATABASE_PATH`, default
+`./data/newsweave.db`). There are no external RSS, Miniflux, or PostgreSQL
+services to run.
 
 Fabric is installed separately and should be kept current with the official
 installer. The verified host version is currently `1.4.467`.
@@ -15,7 +16,10 @@ installer. The verified host version is currently `1.4.467`.
 ## Commands
 
 ```text
-newsweave ingest       Poll Miniflux and queue new source items
+newsweave feeds import  Load feeds.json (FEEDS_FILE) into the feeds table
+newsweave feeds add-local-rss --id 9001 --title "..." --path /abs/feed.xml
+newsweave feeds list    Show configured feeds
+newsweave ingest [--feed-limit N]  Fetch enabled feeds and queue new items
 newsweave process      Fetch and summarise pending items
 newsweave publish      Curate and send the daily email
 newsweave engagement   Poll Resend for digest-level opens and clicks
@@ -28,13 +32,21 @@ newsweave downvote URL  Mark an item as not interested for future editions
 
 ## Initial configuration
 
-Copy `.env.example` to `.env`, set the credentials, and ensure the URL points
-to the separate `newsweave` database.
+Copy `.env.example` to `.env` and set the credentials. Then import the feed
+list once:
+
+```sh
+npm run build
+node dist/cli.js feeds import          # reads FEEDS_FILE (default ./feeds.json)
+node dist/cli.js feeds add-local-rss --id 9001 --title "Resend Newsletters" \
+  --path /opt/resend-newsletters/data/feed.xml
+```
 
 ```dotenv
-DATABASE_URL=postgres://...
-MINIFLUX_URL=http://127.0.0.1:8080
-MINIFLUX_API_TOKEN=...
+DATABASE_PATH=./data/newsweave.db
+FEEDS_FILE=./feeds.json
+FEED_FETCH_TIMEOUT_MS=20000
+PROCESS_MAX_ITEMS_PER_RUN=10
 AI_BASE_URL=https://api.openai.com/v1
 AI_API_KEY=...
 AI_MODEL=...
@@ -47,6 +59,12 @@ RETENTION_DAYS=7
 FABRIC_BIN=fabric
 FANOUT_FEED_IDS=1,230,228,179
 ```
+
+`feeds.json` is the feed list, exported from the former Miniflux setup (106
+feeds, excluding the Raindrop bridge). Feed IDs are kept from Miniflux so the
+`FANOUT_*` settings still apply. The Resend newsletter feed (ID 9001) is added
+separately with `feeds add-local-rss`. ACM Queue (251) is disabled because its
+URL returns HTTP 404; re-running `feeds import` does not change that flag.
 
 `FANOUT_FEED_IDS` and `FANOUT_FEED_TITLES` are comma-separated. Feed titles
 are matched case-insensitively. Configure a feed as fan-out only after checking
@@ -61,6 +79,11 @@ links (default 5) spanning at least `FANOUT_MIN_DOMAINS` distinct domains
 never expanded, so link-heavy but non-digest blogs remain safe.
 
 ## Curation
+
+`process` only summarises items whose source entry was published today (in
+`TIMEZONE`), and handles at most `PROCESS_MAX_ITEMS_PER_RUN` items per run
+(default 10). This caps paid AI calls while the backlog is worked off. Older
+pending items stay pending and are never summarised.
 
 Newsweave processes every eligible item, then groups related coverage before
 selecting what appears in the email. Selection is ranked by the story-group
@@ -104,6 +127,8 @@ npm start -- downvote https://example.com/story
 ```
 
 Downvotes affect future editions only; they do not rewrite emails already sent.
+Simon Willison blog posts titled `Release: ...` are automatically downvoted
+before processing and publication, excluding them from future editions.
 
 YouTube Shorts are excluded at ingestion and processing time. Standard
 YouTube videos remain supported through Fabric/yt-dlp extraction.
@@ -114,6 +139,13 @@ responses are also excluded rather than summarised.
 
 Use cron or systemd timers to run `newsweave ingest` and `newsweave process`
 hourly, `newsweave publish` at 06:00 Europe/London, and `newsweave retention`
-daily. Each command takes a PostgreSQL advisory lock, so missed or overlapping
-invocations are safe to retry. See [`scripts/cron.example`](scripts/cron.example)
+daily. Each command takes a named lock in the `locks` table (stale after one
+hour), so missed or overlapping invocations are safe to retry.
+
+`ingest` sends conditional requests (ETag / Last-Modified); unchanged feeds return
+304. Per-feed failures are recorded in `feeds.last_error` and do not stop the run.
+Local files (absolute paths or `file://` URLs) are read from disk.
+
+For a dry run of `publish`, set `NEWSWEAVE_DRY_RUN=/path/to/out.html`: the digest
+is rendered to that file and nothing is sent through Resend. See [`scripts/cron.example`](scripts/cron.example)
 for a starting point; schedules are not installed automatically.

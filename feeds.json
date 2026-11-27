@@ -1,0 +1,857 @@
+{
+  "source": "miniflux",
+  "exportedAt": "2026-11-27T08:07:04.341Z",
+  "excluded": [
+    243
+  ],
+  "feeds": [
+    {
+      "id": 251,
+      "title": "ACM Queue",
+      "siteUrl": "https://queue.acm.org/",
+      "feedUrl": "https://dl.acm.org/action/showFeed?type=etoc&feed=rss&jc=queue",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 166,
+      "title": "AddyOsmani.com",
+      "siteUrl": "https://addyosmani.com",
+      "feedUrl": "https://addyosmani.com/rss.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 239,
+      "title": "AgentField Blog",
+      "siteUrl": "https://www.agentfield.ai/blog",
+      "feedUrl": "https://mhingston.github.io/agentfield-newsletter/feed.rss.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 192,
+      "title": "Agentic Lab",
+      "siteUrl": "https://www.youtube.com/@AgenticLab1",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCD-gasIQYzXqQ4dr7mGPRfw",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 171,
+      "title": "AI Archives - LeadDev",
+      "siteUrl": "https://leaddev.com/ai",
+      "feedUrl": "https://leaddev.com/ai/feed",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 193,
+      "title": "AI Engineer",
+      "siteUrl": "https://www.youtube.com/@aiDotEngineer",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 175,
+      "title": "AI & ML – Radar",
+      "siteUrl": "https://www.oreilly.com/radar",
+      "feedUrl": "https://www.oreilly.com/radar/topics/ai-ml/feed/",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 244,
+      "title": "AI Native Dev",
+      "siteUrl": "https://www.youtube.com/channel/UCg3pI4p6OKSFrDVZcwRIx8A",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCg3pI4p6OKSFrDVZcwRIx8A",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 267,
+      "title": "Alex Finn",
+      "siteUrl": "https://www.youtube.com/channel/UCfQNB91qRP_5ILeu_S_bSkg",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCfQNB91qRP_5ILeu_S_bSkg",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 269,
+      "title": "Alex Lieberman",
+      "siteUrl": "https://www.youtube.com/channel/UCdfhf_vuxMbgjSowJkQk-dA",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCdfhf_vuxMbgjSowJkQk-dA",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 194,
+      "title": "All Things Open",
+      "siteUrl": "https://www.youtube.com/@AllThingsOpen",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCBhXFK70DbOU15N2BhDQVTg",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 195,
+      "title": "Andrej Karpathy",
+      "siteUrl": "https://www.youtube.com/@AndrejKarpathy",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 241,
+      "title": "Anthropic Engineering Blog",
+      "siteUrl": "https://www.anthropic.com/engineering",
+      "feedUrl": "https://raw.githubusercontent.com/Olshansk/rss-feeds/refs/heads/main/feeds/feed_anthropic_engineering.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 1,
+      "title": "Ben's Bites",
+      "siteUrl": "https://www.bensbites.com",
+      "feedUrl": "https://www.bensbites.com/feed",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 196,
+      "title": "Better Stack",
+      "siteUrl": "https://www.youtube.com/@betterstack",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkVfrGwV-iG9bSsgCbrNPxQ",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 170,
+      "title": "Blog",
+      "siteUrl": "https://dlthub.com/blog",
+      "feedUrl": "https://dlthub.com/blog/rss.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 263,
+      "title": "Book Overflow",
+      "siteUrl": "https://www.youtube.com/channel/UC1U09Fb_5oEBo0mutiNYh5w",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1U09Fb_5oEBo0mutiNYh5w",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 169,
+      "title": "Braintrust Blog",
+      "siteUrl": "https://www.braintrust.dev/blog",
+      "feedUrl": "https://www.braintrust.dev/blog/atom",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 228,
+      "title": "ByteByteGo Newsletter",
+      "siteUrl": "https://blog.bytebytego.com",
+      "feedUrl": "https://blog.bytebytego.com/feed",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 172,
+      "title": "Career development Archives - LeadDev",
+      "siteUrl": "https://leaddev.com/career-development",
+      "feedUrl": "https://leaddev.com/career-development/feed",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 281,
+      "title": "Center for Humane Technology",
+      "siteUrl": "https://www.youtube.com/channel/UCFECM-p3CF81Tp_l2sJsiyg",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFECM-p3CF81Tp_l2sJsiyg",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 235,
+      "title": "charity.wtf",
+      "siteUrl": "https://charity.wtf",
+      "feedUrl": "https://charity.wtf/feed",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 242,
+      "title": "Claude Blog",
+      "siteUrl": "https://claude.com/blog",
+      "feedUrl": "https://raw.githubusercontent.com/Olshansk/rss-feeds/refs/heads/main/feeds/feed_claude.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 259,
+      "title": "Cloud Blog",
+      "siteUrl": "https://cloud.google.com/blog/",
+      "feedUrl": "https://cloudblog.withgoogle.com/rss/",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 197,
+      "title": "Cole Medin",
+      "siteUrl": "https://www.youtube.com/@ColeMedin",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMwVTLZIRRUyyVrkjDpn4pA",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 178,
+      "title": "Context & Chaos",
+      "siteUrl": "https://contextandchaos.substack.com",
+      "feedUrl": "https://contextandchaos.substack.com/feed",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 180,
+      "title": "Cursor Blog | RSS Feed",
+      "siteUrl": "https://cursor.com",
+      "feedUrl": "https://cursor.com/atom.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 179,
+      "title": "Daniel Miessler",
+      "siteUrl": "https://danielmiessler.com",
+      "feedUrl": "https://danielmiessler.com/feed.rss",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 266,
+      "title": "Dan's AI Notes",
+      "siteUrl": "https://dankornas.substack.com",
+      "feedUrl": "https://dankornas.substack.com/feed",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 278,
+      "title": "Dark Matter Laboratories - Medium",
+      "siteUrl": "https://provocations.darkmatterlabs.org?source=rss----de60b761271d---4",
+      "feedUrl": "https://provocations.darkmatterlabs.org/feed",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 198,
+      "title": "Databricks",
+      "siteUrl": "https://www.youtube.com/@Databricks",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3q8O3Bh2Le8Rj1-Q-_UUbA",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 199,
+      "title": "Dave Ebbelaar",
+      "siteUrl": "https://www.youtube.com/@daveebbelaar",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCn8ujwUInbJkBhffxqAPBVQ",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 200,
+      "title": "David Ondrej",
+      "siteUrl": "https://www.youtube.com/@DavidOndrej",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPGrgwfbkjTIgPoOh2q1BAg",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 276,
+      "title": "DevsKingdom",
+      "siteUrl": "https://www.youtube.com/channel/UC8LbCdO57DhJsCmhUeL-DZA",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8LbCdO57DhJsCmhUeL-DZA",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 201,
+      "title": "Discover AI",
+      "siteUrl": "https://www.youtube.com/@code4AI",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCfOvNb3xj28SNqPQ_JIbumg",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 273,
+      "title": "Dwarkesh Patel",
+      "siteUrl": "https://www.youtube.com/channel/UCXl4i9dYBrFOabk0xGmbkRA",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXl4i9dYBrFOabk0xGmbkRA",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 271,
+      "title": "DX",
+      "siteUrl": "https://www.youtube.com/channel/UCPE0KPDWEDdO3VcgTc5Njjw",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPE0KPDWEDdO3VcgTc5Njjw",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 272,
+      "title": "Engineering Enablement",
+      "siteUrl": "https://newsletter.getdx.com",
+      "feedUrl": "https://newsletter.getdx.com/feed",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 202,
+      "title": "EO",
+      "siteUrl": "https://www.youtube.com/@eoglobal",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UClWTCPVi-AU9TeCN6FkGARg",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 234,
+      "title": "Eugene Yan",
+      "siteUrl": "https://eugeneyan.com",
+      "feedUrl": "https://eugeneyan.com/rss/",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 203,
+      "title": "Every",
+      "siteUrl": "https://www.youtube.com/@EveryInc",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjIMtrzxYc0lblGhmOgC_CA",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 204,
+      "title": "Geoffrey Huntley",
+      "siteUrl": "https://www.youtube.com/@GeoffreyHuntley",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZxTgsCnBrKi6QBW9srZzWQ",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 229,
+      "title": "GitHub Next",
+      "siteUrl": "https://githubnext.com/",
+      "feedUrl": "https://githubnext.com/rss.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 205,
+      "title": "Google for Developers",
+      "siteUrl": "https://www.youtube.com/@GoogleDevelopers",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_x5XG1OV2P6uZZ5FSM9Ttw",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 264,
+      "title": "Greg Isenberg",
+      "siteUrl": "https://www.youtube.com/channel/UCPjNBjflYl0-HQtUvOx0Ibw",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPjNBjflYl0-HQtUvOx0Ibw",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 174,
+      "title": "gsstk Blog",
+      "siteUrl": "https://gsstk.gem98.com/en-US/blog",
+      "feedUrl": "https://gsstk.gem98.com/en-US/blog/feed.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 206,
+      "title": "Hak",
+      "siteUrl": "https://www.youtube.com/@mostlyhak",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpVvjcOjp6uTN9AsgIDGlcA",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 232,
+      "title": "Hamel's Blog",
+      "siteUrl": "https://hamel.dev/",
+      "feedUrl": "https://hamel.dev/index.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 274,
+      "title": "Honeycomb Blog",
+      "siteUrl": "https://www.honeycomb.io/blog",
+      "feedUrl": "https://www.honeycomb.io/rss/blog.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 173,
+      "title": "Hugging Face - Blog",
+      "siteUrl": "https://huggingface.co/blog",
+      "feedUrl": "https://huggingface.co/blog/feed.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 240,
+      "title": "HumanLayer Blog",
+      "siteUrl": "https://www.humanlayer.dev/",
+      "feedUrl": "https://mhingston.github.io/humanlayer-newsletter/feed.rss.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 207,
+      "title": "IndyDevDan",
+      "siteUrl": "https://www.youtube.com/@indydevdan",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_x36zCEGilGpB1m-V4gmjg",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 237,
+      "title": "InfoQ",
+      "siteUrl": "https://www.youtube.com/channel/UCkQX1tChV7Z7l1LFF4L9j_g",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkQX1tChV7Z7l1LFF4L9j_g",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 247,
+      "title": "Inngest Product & Engineering Blog",
+      "siteUrl": "https://www.inngest.com",
+      "feedUrl": "https://www.inngest.com/api/rss.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 231,
+      "title": "Irrational Exuberance",
+      "siteUrl": "https://lethain.com/",
+      "feedUrl": "https://lethain.com/feeds.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 208,
+      "title": "JavaScript Conferences by GitNation",
+      "siteUrl": "https://www.youtube.com/@JavaScriptConferences",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQM428Hwrvxla8DCgjGONSQ",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 209,
+      "title": "Jaymin West",
+      "siteUrl": "https://www.youtube.com/@jaymin-west",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCtrGZc-hme--8LECM0dMS5A",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 210,
+      "title": "Latent Space",
+      "siteUrl": "https://www.youtube.com/@LatentSpacePod",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxBcwypKK-W3GHd_RZ9FZrQ",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 176,
+      "title": "Latent Space: The AI Engineer Podcast",
+      "siteUrl": "https://www.latent.space/podcast",
+      "feedUrl": "https://api.substack.com/feed/podcast/1084089.rss",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 211,
+      "title": "LeadDev",
+      "siteUrl": "https://www.youtube.com/@LeadDev",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmM3eCpmWKLJj2PDW_jdGkg",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 177,
+      "title": "LeadDev",
+      "siteUrl": "https://leaddev.com/",
+      "feedUrl": "https://leaddev.com/feed",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 212,
+      "title": "Lenny's Podcast",
+      "siteUrl": "https://www.youtube.com/@LennysPodcast",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6t1O76G0jYXOAoYCm153dA",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 275,
+      "title": "Mark Kashef",
+      "siteUrl": "https://www.youtube.com/channel/UCHkzp52CldSPZqU5T49mOnA",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHkzp52CldSPZqU5T49mOnA",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 167,
+      "title": "Martin Fowler",
+      "siteUrl": "https://martinfowler.com",
+      "feedUrl": "https://martinfowler.com/feed.atom",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 279,
+      "title": "Mastra",
+      "siteUrl": "https://www.youtube.com/channel/UCTYjNDUYsrt7DrwU11fdyhQ",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTYjNDUYsrt7DrwU11fdyhQ",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 213,
+      "title": "Matt Pocock",
+      "siteUrl": "https://www.youtube.com/@mattpocockuk",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCswG6FSbgZjbWtdf_hMLaow",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 248,
+      "title": "METR",
+      "siteUrl": "https://metr.org",
+      "feedUrl": "https://metr.org/feed.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 268,
+      "title": "Morning Brew Daily",
+      "siteUrl": "https://www.youtube.com/channel/UCJGeBpBh9_Q0B_EKPmj14Pg",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJGeBpBh9_Q0B_EKPmj14Pg",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 256,
+      "title": "Netflix TechBlog - Medium",
+      "siteUrl": "https://netflixtechblog.com?source=rss----2615bd06b42e---4",
+      "feedUrl": "https://netflixtechblog.com/feed",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 260,
+      "title": "News and Events Feed by Topic",
+      "siteUrl": "https://www.nist.gov/topics",
+      "feedUrl": "https://www.nist.gov/news-events/information%20technology/rss.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 261,
+      "title": "News and Events Feed by Topic",
+      "siteUrl": "https://www.nist.gov/topics",
+      "feedUrl": "https://www.nist.gov/news-events/standards/rss.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 214,
+      "title": "No Priors: AI, Machine Learning, Tech, & Startups",
+      "siteUrl": "https://www.youtube.com/@NoPriorsPodcast",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSI7h9hydQ40K5MJHnCrQvw",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 3,
+      "title": "OpenAI News",
+      "siteUrl": "https://openai.com/news",
+      "feedUrl": "https://openai.com/news/rss.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 249,
+      "title": "OWASP Gen AI Security Project",
+      "siteUrl": "https://genai.owasp.org/",
+      "feedUrl": "https://genai.owasp.org/feed/",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 246,
+      "title": "Paper Compute Blog",
+      "siteUrl": "https://papercompute.com/",
+      "feedUrl": "https://papercompute.com/rss.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 215,
+      "title": "PY",
+      "siteUrl": "https://www.youtube.com/@thecommitlog",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCRk2Uipu6q_Se1hEALunAoQ",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 181,
+      "title": "Ramp Builders Blog",
+      "siteUrl": "https://builders.ramp.com",
+      "feedUrl": "https://engineering.ramp.com/rss.xml?utm_source=chatgpt.com",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 236,
+      "title": "Rands in Repose",
+      "siteUrl": "https://randsinrepose.com",
+      "feedUrl": "https://randsinrepose.com/feed/",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 255,
+      "title": "Release notes from linkml",
+      "siteUrl": "https://github.com/linkml/linkml/releases",
+      "feedUrl": "https://github.com/linkml/linkml/releases.atom",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 216,
+      "title": "Research Paper Review",
+      "siteUrl": "https://www.youtube.com/@ResearchPaperReview",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6cXZxCFkeiybFwbx9__TuA",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 265,
+      "title": "Ryan Carson",
+      "siteUrl": "https://ryancarson.com",
+      "feedUrl": "https://www.ryancarson.com/feed.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 217,
+      "title": "Simon Willison",
+      "siteUrl": "https://www.youtube.com/@swillison",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPzGwk1N5ea7sV3S2c2x1kg",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 218,
+      "title": "Sourcegraph",
+      "siteUrl": "https://www.youtube.com/@Sourcegraph",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOy2N25-AHqE43XupT9mwZQ",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 262,
+      "title": "Sourcegraph Blog",
+      "siteUrl": "http://localhost:5174/blog",
+      "feedUrl": "https://sourcegraph.com/blog/feed.rss",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 250,
+      "title": "Spotify Engineering",
+      "siteUrl": "https://engineering.atspotify.com/",
+      "feedUrl": "https://engineering.atspotify.com/feed",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 219,
+      "title": "Stack Overflow",
+      "siteUrl": "https://www.youtube.com/@StackOverflowOfficial",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2hxYQtGLEkcOMK4h8JRycA",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 233,
+      "title": "Staff Engineer: Leadership beyond the management track",
+      "siteUrl": "https://staffeng.com/",
+      "feedUrl": "https://staffeng.com/index.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 2,
+      "title": "Stories by JP Caparas on Medium",
+      "siteUrl": "https://medium.com/@jpcaparas?source=rss-8af100df272------2",
+      "feedUrl": "https://jp.sulat.com/feed?gi=92af93d72b17",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 257,
+      "title": "Stripe Blog",
+      "siteUrl": "https://stripe.com/blog",
+      "feedUrl": "https://stripe.com/blog/feed.rss",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 277,
+      "title": "Syntax",
+      "siteUrl": "https://www.youtube.com/channel/UCyU5wkjgQYGRB0hIHMwm2Sg",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCyU5wkjgQYGRB0hIHMwm2Sg",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 270,
+      "title": "Tenex",
+      "siteUrl": "https://www.tenex.co",
+      "feedUrl": "https://www.tenex.co/rss.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 245,
+      "title": "Tessl - Blog",
+      "siteUrl": "https://tessl.io/blog",
+      "feedUrl": "https://tessl.io/blog/feed/",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 238,
+      "title": "The AI Engineer",
+      "siteUrl": "https://theaiengineer.substack.com",
+      "feedUrl": "https://theaiengineer.substack.com/feed.rss",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 222,
+      "title": "TheAIGRID",
+      "siteUrl": "https://www.youtube.com/@TheAiGrid",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbY9xX3_jW5c2fjlZVBI4cg",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 220,
+      "title": "The Gray Cat",
+      "siteUrl": "https://www.youtube.com/@thegraytcat",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCE6O7wATswjzR0JvgLy2-Og",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 221,
+      "title": "The Pragmatic Engineer",
+      "siteUrl": "https://www.youtube.com/@pragmaticengineer",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPbwhExawYrn9xxI21TFfyw",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 230,
+      "title": "The Pragmatic Engineer",
+      "siteUrl": "https://newsletter.pragmaticengineer.com",
+      "feedUrl": "https://newsletter.pragmaticengineer.com/feed",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 223,
+      "title": "Thoughtworks",
+      "siteUrl": "https://www.youtube.com/@thoughtworks",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQvdU25Eqk3YS9-QnILhKKQ",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 258,
+      "title": "Thoughtworks Engineering",
+      "siteUrl": "https://www.thoughtworks.com/engineering",
+      "feedUrl": "https://www.thoughtworks.com/rss/engineering.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 224,
+      "title": "Unsupervised Learning",
+      "siteUrl": "https://www.youtube.com/@unsupervised-learning",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnCikd0s4i9KoDtaHPlK-JA",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 254,
+      "title": "W3C - Blog",
+      "siteUrl": "https://www.w3.org/blog/",
+      "feedUrl": "https://www.w3.org/blog/feed/",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 253,
+      "title": "W3C - News",
+      "siteUrl": "https://www.w3.org/news/",
+      "feedUrl": "https://www.w3.org/news/feed/",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 225,
+      "title": "Web Dev Cody",
+      "siteUrl": "https://www.youtube.com/@WebDevCody",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsrVDPJBYeXItETFHG0qzyw",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 226,
+      "title": "WorldofAI",
+      "siteUrl": "https://www.youtube.com/@intheworldofai",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2WmuBuFq6gL08QYG-JjXKw",
+      "category": "YouTube",
+      "disabled": false
+    },
+    {
+      "id": 252,
+      "title": "www.semantic-web-journal.net",
+      "siteUrl": "https://www.semantic-web-journal.net",
+      "feedUrl": "https://www.semantic-web-journal.net/rss.xml",
+      "category": "Blogs",
+      "disabled": false
+    },
+    {
+      "id": 280,
+      "title": "Yuval Noah Harari",
+      "siteUrl": "https://www.youtube.com/channel/UC2m77KGMIKZCD0Kw35-4shQ",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2m77KGMIKZCD0Kw35-4shQ",
+      "category": "YouTube",
+      "disabled": false
+    }
+  ]
+}

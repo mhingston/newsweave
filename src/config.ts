@@ -1,5 +1,8 @@
-import "dotenv/config";
+import { config as loadDotenv } from "dotenv";
+import { fileURLToPath } from "node:url";
 import { z } from "zod";
+
+loadDotenv({ path: fileURLToPath(new URL("../.env", import.meta.url)), quiet: true });
 
 const booleanFlag = z.preprocess((value) => {
   if (typeof value !== "string") return value;
@@ -10,9 +13,9 @@ const booleanFlag = z.preprocess((value) => {
 }, z.boolean());
 
 const schema = z.object({
-  DATABASE_URL: z.string().startsWith("postgres"),
-  MINIFLUX_URL: z.string().url(),
-  MINIFLUX_API_TOKEN: z.string().min(1),
+  DATABASE_PATH: z.string().min(1).default("./data/newsweave.db"),
+  FEEDS_FILE: z.string().min(1).default("./feeds.json"),
+  FEED_FETCH_TIMEOUT_MS: z.coerce.number().int().positive().default(20_000),
   AI_BASE_URL: z.string().url(),
   AI_API_KEY: z.string().min(1),
   AI_MODEL: z.string().min(1),
@@ -25,6 +28,7 @@ const schema = z.object({
   FABRIC_BIN: z.string().min(1).default("fabric"),
   YTDLP_BIN: z.string().min(1).default("yt-dlp"),
   RETRY_MAX_ATTEMPTS: z.coerce.number().int().positive().default(3),
+  PROCESS_MAX_ITEMS_PER_RUN: z.coerce.number().int().positive().default(10),
   FANOUT_FEED_IDS: z.string().optional(),
   FANOUT_FEED_TITLES: z.string().optional(),
   FANOUT_CANDIDATE_FEED_IDS: z.string().optional(),

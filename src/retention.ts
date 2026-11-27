@@ -1,12 +1,8 @@
-import type { Pool } from "pg";
+import type { Db } from "./db.js";
 
-export async function deleteExpired(pool: Pool, retentionDays: number): Promise<number> {
-  const result = await pool.query(
-    `WITH removed AS (
-       DELETE FROM items WHERE created_at < now() - ($1::int * interval '1 day') RETURNING id
-     ) SELECT count(*)::int AS count FROM removed`,
-    [retentionDays],
-  );
-  await pool.query("DELETE FROM source_entries WHERE created_at < now() - ($1::int * interval '1 day')", [retentionDays]);
-  return Number(result.rows[0]?.count ?? 0);
+export function deleteExpired(db: Db, retentionDays: number): number {
+  const cutoff = `-${retentionDays} days`;
+  const items = db.prepare("DELETE FROM items WHERE created_at < datetime('now', ?)").run(cutoff);
+  db.prepare("DELETE FROM source_entries WHERE created_at < datetime('now', ?)").run(cutoff);
+  return Number(items.changes);
 }

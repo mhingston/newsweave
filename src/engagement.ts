@@ -1,4 +1,4 @@
-import type { Pool } from "pg";
+import type { Db } from "./db.js";
 import type { Config } from "./config.js";
 
 interface MetricsRow {
@@ -15,13 +15,13 @@ function count(value: unknown): number {
   return typeof value === "number" && Number.isFinite(value) ? Math.max(0, Math.round(value)) : 0;
 }
 
-export async function syncEngagement(pool: Pool, config: Config): Promise<{ checked: number; updated: number }> {
-  const digests = await pool.query<{ id: string; resend_email_id: string; sent_at: Date }>(
+export async function syncEngagement(db: Db, config: Config, fetchImpl: typeof fetch = globalThis.fetch): Promise<{ checked: number; updated: number }> {
+  const digests = db.prepare(
     `SELECT id, resend_email_id, sent_at FROM digests
-     WHERE status='sent' AND resend_email_id IS NOT NULL AND sent_at > now() - interval '30 days'`,
-  );
-  if (digests.rows.length === 0) return { checked: 0, updated: 0 };
-  const start = new Date(Math.min(...digests.rows.map((row) => new Date(row.sent_at).getTime()))).toISOString();
+     WHERE status='sent' AND resend_email_id IS NOT NULL AND sent_at > datetime('now', '-30 days')`,
+  ).all() as unknown as Array<{ id: string; resend_email_id: string; sent_at: string }>;
+  if (digests.length === 0) return { checked: 0, updated: 0 };
+  const start = new Date(Math.min(...digests.map((row) => new Date(`${row.sent_at.replace(" ", "T")}Z`).getTime()))).toISOString();
   const params = new URLSearchParams({
     start_date: start,
     end_date: new Date().toISOString(),
@@ -29,7 +29,7 @@ export async function syncEngagement(pool: Pool, config: Config): Promise<{ chec
     dimensions: "email",
     granularity: "daily",
   });
-  const response = await fetch(`https://api.resend.com/emails/metrics?${params}`, {
+  const response = await fetchImpl(`https://api.resend.com/emails/metrics?${params}`, {
     headers: { Authorization: `Bearer ${config.RESEND_API_KEY}` },
     signal: AbortSignal.timeout(30_000),
   });
@@ -45,13 +45,13 @@ export async function syncEngagement(pool: Pool, config: Config): Promise<{ chec
     current.uniqueClicked += count(row.unique_clicked);
     byEmail.set(row.email_id, current);
   }
-  for (const digest of digests.rows) {
+  const update = db.prepare(
+    `UPDATE digests SET opened_count=?, unique_opened_count=?, clicked_count=?,
+     unique_clicked_count=?, engagement_checked_at=datetime('now') WHERE id=?`,
+  );
+  for (const digest of digests) {
     const metrics = byEmail.get(digest.resend_email_id) ?? { opened: 0, uniqueOpened: 0, clicked: 0, uniqueClicked: 0 };
-    await pool.query(
-      `UPDATE digests SET opened_count=$2, unique_opened_count=$3, clicked_count=$4,
-       unique_clicked_count=$5, engagement_checked_at=now() WHERE id=$1`,
-      [digest.id, metrics.opened, metrics.uniqueOpened, metrics.clicked, metrics.uniqueClicked],
-    );
+    update.run(metrics.opened, metrics.uniqueOpened, metrics.clicked, metrics.uniqueClicked, digest.id);
   }
-  return { checked: digests.rows.length, updated: digests.rows.length };
+  return { checked: digests.length, updated: digests.length };
 }

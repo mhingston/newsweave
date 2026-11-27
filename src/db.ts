@@ -1,24 +1,35 @@
-import { readFile } from "node:fs/promises";
+import { mkdirSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { Pool, type PoolClient } from "pg";
+import { DatabaseSync } from "node:sqlite";
 
-export function createPool(databaseUrl: string): Pool {
-  return new Pool({ connectionString: databaseUrl, max: 8 });
+export type Db = DatabaseSync;
+
+const LOCK_STALE_MS = 60 * 60 * 1000;
+
+export function openDatabase(path: string): Db {
+  if (path !== ":memory:") mkdirSync(dirname(resolve(path)), { recursive: true });
+  const db = new DatabaseSync(path);
+  db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;");
+  return db;
 }
 
-export async function migrate(pool: Pool): Promise<void> {
-  for (const migration of ["001_initial.sql", "002_digests.sql", "003_digest_selection.sql", "004_feedback.sql", "005_engagement.sql"]) {
-    const filename = fileURLToPath(new URL(`../migrations/${migration}`, import.meta.url));
-    await pool.query(await readFile(filename, "utf8"));
+export function migrate(db: Db): void {
+  for (const migration of ["001_initial.sql"]) {
+    const filename = fileURLToPath(new URL(`../migrations/sqlite/${migration}`, import.meta.url));
+    db.exec(readFileSync(filename, "utf8"));
   }
 }
 
-export async function withAdvisoryLock<T>(pool: Pool, name: string, fn: (client: PoolClient) => Promise<T>): Promise<T> {
-  const client = await pool.connect();
-  try {
-    await client.query("SELECT pg_advisory_lock(hashtext($1))", [name]);
-    return await fn(client);
-  } finally {
-    try { await client.query("SELECT pg_advisory_unlock(hashtext($1))", [name]); } finally { client.release(); }
-  }
+export function withLock<T>(db: Db, name: string, fn: () => T | Promise<T>): Promise<T> {
+  const owner = randomUUID();
+  db.prepare("DELETE FROM locks WHERE name=? AND acquired_at < datetime('now', ?)").run(name, `-${LOCK_STALE_MS / 1000} seconds`);
+  const inserted = db.prepare("INSERT OR IGNORE INTO locks (name, owner) VALUES (?, ?)").run(name, owner);
+  if (inserted.changes !== 1) throw new Error(`another run holds lock ${name}`);
+  return Promise.resolve()
+    .then(fn)
+    .finally(() => {
+      db.prepare("DELETE FROM locks WHERE name=? AND owner=?").run(name, owner);
+    });
 }

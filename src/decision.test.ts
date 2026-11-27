@@ -5,9 +5,7 @@ import type { CuratableItem, StoryGroup } from "./curate.js";
 import { applyDecisionModel, dedupeWithDecisionModel, rankWithDecisionModel } from "./decision.js";
 
 const baseEnv = {
-  DATABASE_URL: "postgres://user:pass@localhost/newsweave",
-  MINIFLUX_URL: "http://localhost:8080",
-  MINIFLUX_API_TOKEN: "token",
+  DATABASE_PATH: ":memory:",
   AI_BASE_URL: "https://example.com/v1",
   AI_API_KEY: "ai-key",
   AI_MODEL: "model",
