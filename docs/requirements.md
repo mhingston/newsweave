@@ -15,7 +15,7 @@ Create a small, reliable system that reads the configured RSS/Atom feeds, expand
 
 ## Agreed requirements
 
-- Newsweave fetches RSS/Atom feeds directly (no external aggregator). Miniflux was the original aggregator and has been removed.
+- Newsweave fetches RSS/Atom feeds directly (no external aggregator).
 - The system ingests all configured feeds; categories are retained as metadata, not used as an ingestion allow-list.
 - The system checks feeds hourly for new entries.
 - A daily digest is generated at a fixed local time, defaulting to 06:00.

@@ -60,8 +60,7 @@ FABRIC_BIN=fabric
 FANOUT_FEED_IDS=1,230,228,179
 ```
 
-`feeds.json` is the feed list (106 feeds). Feed IDs come from the original
-Miniflux export so the `FANOUT_*` settings still apply. The Resend newsletter feed (ID 9001) is added
+`feeds.json` is the feed list (106 feeds). Feed IDs are stable, so the `FANOUT_*` settings still apply. The Resend newsletter feed (ID 9001) is added
 separately with `feeds add-local-rss`. ACM Queue (251) is disabled because its
 URL returns HTTP 404; re-running `feeds import` does not change that flag.
 
