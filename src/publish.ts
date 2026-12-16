@@ -50,7 +50,15 @@ export async function publish(db: Db, config: Config, date = localDate(config.TI
   const setFailed = db.prepare("UPDATE items SET status='failed', last_error=?, updated_at=datetime('now') WHERE id=?");
   for (const row of invalid) setFailed.run("Excluded: unusable YouTube content", row.id);
   for (const row of nonEnglish) setFailed.run("Excluded: non-English source material", row.id);
-  const excluded = new Set([...invalid, ...nonEnglish]);
+  const seenTitles = new Set<string>();
+  const duplicateTitled = parsedRows.filter((row) => {
+    const key = String(row.title).trim().toLowerCase().replace(/\s+/g, " ");
+    if (seenTitles.has(key)) return true;
+    seenTitles.add(key);
+    return false;
+  });
+  for (const row of duplicateTitled) setFailed.run("Excluded: duplicate title in run", row.id);
+  const excluded = new Set([...invalid, ...nonEnglish, ...duplicateTitled]);
   const items = parsedRows.filter((row) => !excluded.has(row)).map((row) => ({ ...row, summary: row.summary as CuratableItem["summary"] })) as CuratableItem[];
   if (items.length === 0) {
     db.prepare("INSERT INTO digests (id,digest_date,status,item_count) VALUES (?,?,'no_digest',0)").run(crypto.randomUUID(), date);
