@@ -36,6 +36,8 @@ function summaryParagraphs(value: string): string[] {
   return chunks.filter(Boolean);
 }
 
+export const MAX_DISPLAYED_SOURCES = 5;
+
 function renderStory(story: RenderableStory): string {
   const points = story.keyPoints.map((point) => `<li>${escapeHtml(point)}</li>`).join("");
   const titleUrl = story.items[0]?.url;
@@ -44,8 +46,10 @@ function renderStory(story: RenderableStory): string {
       try { return normalizeUrl(item.url) !== normalizeUrl(titleUrl); } catch { return item.url !== titleUrl; }
     })
     : [];
+  const overflow = Math.max(0, sourceItems.length - MAX_DISPLAYED_SOURCES);
+  const more = overflow > 0 ? `<li>+${overflow} more</li>` : "";
   const sources = sourceItems.length > 0
-    ? `<p><strong>Sources</strong></p><ul>${sourceItems.map((item) => `<li><a href="${escapeHtml(item.url)}">${escapeHtml(item.title)}</a></li>`).join("")}</ul>`
+    ? `<p><strong>Sources</strong></p><ul>${sourceItems.slice(0, MAX_DISPLAYED_SOURCES).map((item) => `<li><a href="${escapeHtml(item.url)}">${escapeHtml(item.title)}</a></li>`).join("")}${more}</ul>`
     : "";
   const summary = summaryParagraphs(story.summary).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("");
   return `<article><h3><a href="${escapeHtml(story.items[0]?.url ?? "#")}">${escapeHtml(story.headline)}</a></h3>${summary}<ul>${points}</ul>${sources}</article>`;

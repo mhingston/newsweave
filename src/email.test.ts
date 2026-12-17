@@ -38,6 +38,17 @@ describe("renderDigest", () => {
     expect(html).toContain("Another source");
   });
 
+  it("caps the rendered source list with an overflow note", () => {
+    const value = story("rss");
+    for (let index = 2; index <= 9; index++) {
+      value.items.push({ ...value.items[0]!, id: String(index), title: `Source ${index}`, url: `https://example.com/${index}` });
+    }
+    const html = renderDigest("2026-08-02", [value]);
+    const sourceList = html.split("<strong>Sources</strong>")[1]!;
+    expect(sourceList.match(/<li><a /g)).toHaveLength(5);
+    expect(sourceList).toContain("+3 more");
+  });
+
   it("renders substantial summaries as readable paragraphs", () => {
     const value = story("rss");
     value.summary = "First sentence. Second sentence. Third sentence. Fourth sentence.";

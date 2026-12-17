@@ -3,7 +3,7 @@ import { writeFileSync } from "node:fs";
 import type { Config } from "./config.js";
 import { parseEmailRecipients } from "./config.js";
 import type { Db } from "./db.js";
-import { curate, type CuratableItem } from "./curate.js";
+import { curate, splitOversizedGroups, type CuratableItem } from "./curate.js";
 import { renderDigest, type RenderableStory } from "./email.js";
 import { selectStories } from "./selection.js";
 import { isUnusableYouTubeContent } from "./extractor.js";
@@ -65,7 +65,7 @@ export async function publish(db: Db, config: Config, date = localDate(config.TI
     return { status: "no_digest", itemCount: 0, digestDate: date };
   }
   let groups = await curate(config, items);
-  groups = await applyDecisionModel(config, groups, items);
+  groups = splitOversizedGroups(await applyDecisionModel(config, groups, items), items);
   const selectedGroups = selectStories(groups, items);
   const itemById = new Map(items.map((item) => [item.id, item]));
   const stories: RenderableStory[] = selectedGroups.map((group) => ({ ...group, items: group.itemIds.map((id) => itemById.get(id)!).filter(Boolean), kind: group.itemIds.some((id) => itemById.get(id)?.kind === "fanout") ? "fanout" : "rss" }));
